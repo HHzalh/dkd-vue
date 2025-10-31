@@ -3,28 +3,27 @@
     <div class="header">
       <div class="title">
         销售数据<span class="sub-title"
-          >{{ datePickerFormat[0] }} ~ {{ datePickerFormat[1] }}</span
-        >
+      >{{ datePickerFormat[0] }} ~ {{ datePickerFormat[1] }}</span
+      >
       </div>
-      <common-week-month-year @handleChange="handleRadioGroupSelChange" />
+      <common-week-month-year @handleChange="handleRadioGroupSelChange"/>
     </div>
     <div class="charts">
       <sku-sale-collect-line-chart
-        id="amount-collect"
-        title="销售额趋势图"
-        :chart-option="lineChartOption"
+          id="amount-collect"
+          :chart-option="lineChartOption"
+          title="销售额趋势图"
       />
       <sku-sale-collect-bar-chart
-        id="region-collect"
-        title="销售额分布"
-        :chart-option="barChartOption"
+          id="region-collect"
+          :chart-option="barChartOption"
+          title="销售额分布"
       />
     </div>
   </div>
 </template>
 <script setup>
-import * as echarts from 'echarts';
-import { onMounted } from 'vue';
+import {onMounted} from 'vue';
 import dayjs from 'dayjs';
 import CommonWeekMonthYear from '@/components/week-month-year/index.vue';
 import SkuSaleCollectLineChart from './sku-sale-collect-line-chart.vue';
@@ -36,22 +35,22 @@ const radioGroupSel = ref('week');
 const userTaskStatus = ref([]);
 const lineChartOption = ref({
   xAxisData: [
-      "2024-05-13",
-      "2024-05-14",
-      "2024-05-15",
-      "2024-05-16"
+    "2024-05-13",
+    "2024-05-14",
+    "2024-05-15",
+    "2024-05-16"
   ],
-  seriesData: [5,10,12,15],
+  seriesData: [5, 10, 12, 15],
   yAxisName: '单位：元',
 });
 const collectType = ref(1); // 统计时间类型，1:按日统计，2:按月统计
 const barChartOption = ref({
   xAxisData: ["北京平西府街道", "霍营街道"],
-  seriesData: [866,523],
+  seriesData: [866, 523],
   yAxisName: '单位：元',
 });
-onMounted(()=>{
-    handleRadioGroupSelChange(radioGroupSel.value)
+onMounted(() => {
+  handleRadioGroupSelChange(radioGroupSel.value)
 })
 //
 const handleRadioGroupSelChange = (radioGroup) => {
@@ -59,10 +58,10 @@ const handleRadioGroupSelChange = (radioGroup) => {
   const startFormat = dayjs()
       .startOf(radioGroupSel.value)
       .format('YYYY.MM.DD')
-    const endFormat = dayjs()
+  const endFormat = dayjs()
       .endOf('day')
       .format('YYYY.MM.DD')
-    datePickerFormat.value = [startFormat, endFormat]
+  datePickerFormat.value = [startFormat, endFormat]
 };
 </script>
 <style lang="scss" scoped>

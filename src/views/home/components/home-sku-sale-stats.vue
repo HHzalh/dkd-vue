@@ -19,8 +19,8 @@
           <div class="num color3 text-shadow2">
             {{
               orderAmountNum > 10000
-                ? (orderAmountNum / 10000).toFixed(2)
-                : orderAmountNum
+                  ? (orderAmountNum / 10000).toFixed(2)
+                  : orderAmountNum
             }}
           </div>
           <div class="text color4">

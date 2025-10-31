@@ -1,17 +1,19 @@
 <template>
   <div class="icon-dialog">
-    <el-dialog v-model="value" width="980px" :close-on-click-modal="false" :modal-append-to-body="false" @open="onOpen"
-      @close="onClose">
+    <el-dialog v-model="value" :close-on-click-modal="false" :modal-append-to-body="false" width="980px"
+               @close="onClose"
+               @open="onOpen">
       <template #header="{ close, titleId, titleClass }">
         选择图标
-        <el-input v-model="key" size="small" :style="{ width: '260px' }" placeholder="请输入图标名称" prefix-icon="Search"
-          clearable />
+        <el-input v-model="key" :style="{ width: '260px' }" clearable placeholder="请输入图标名称"
+                  prefix-icon="Search"
+                  size="small"/>
       </template>
       <ul class="icon-ul">
         <li v-for="icon in iconList" :key="icon" :class="active === icon ? 'active-item' : ''" @click="onSelect(icon)">
           <div>
             <el-icon :size="30">
-              <component :is="icon" />
+              <component :is="icon"/>
             </el-icon>
             <div>{{ icon }}</div>
           </div>
@@ -22,7 +24,8 @@
 </template>
 <script setup>
 import * as ElementPlusIconsVue from '@element-plus/icons-vue'
-import { watch } from 'vue';
+import {watch} from 'vue';
+
 const iconList = ref([])
 const originList = []
 const key = ref('')
@@ -37,7 +40,10 @@ for (const [key] of Object.entries(ElementPlusIconsVue)) {
 function onOpen() {
 
 }
-function onClose() { }
+
+function onClose() {
+}
+
 function onSelect(icon) {
 
   active.value = icon

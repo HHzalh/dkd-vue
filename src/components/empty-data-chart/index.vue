@@ -1,6 +1,6 @@
 <template>
-  <div class="empty" :class="isEmpty ? 'show' : 'hidden'">
-    <img src="@/assets/images/empty.png" />
+  <div :class="isEmpty ? 'show' : 'hidden'" class="empty">
+    <img src="@/assets/images/empty.png"/>
     <div class="tips">暂无数据</div>
   </div>
 </template>

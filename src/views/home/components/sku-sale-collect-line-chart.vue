@@ -1,21 +1,23 @@
 <template>
   <div class="chart">
     <div
-      id="chart"
-      class="monitorContainer"
-      :class="chartOption.xAxisData.length > 0 ? 'show' : 'hidden'"
+        id="chart"
+        :class="chartOption.xAxisData.length > 0 ? 'show' : 'hidden'"
+        class="monitorContainer"
     />
-    <empty-data-chart :is-empty="chartOption.xAxisData.length === 0" />
+    <empty-data-chart :is-empty="chartOption.xAxisData.length === 0"/>
   </div>
 </template>
 <script setup>
 import * as echarts from 'echarts';
-import { onMounted } from 'vue';
+import {onMounted} from 'vue';
 import EmptyDataChart from '@/components/empty-data-chart/index.vue';
+
 const props = defineProps({
   chartOption: {
     type: Object,
-    default: () => {},
+    default: () => {
+    },
   },
 });
 // 定义变量
@@ -26,9 +28,9 @@ const axisStyleColor2 = ref('#999999');
 const lineStyleColor = ref('#FF5757');
 // 渐变的颜色
 const areaStyleColor = new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-  { offset: 0, color: 'rgba(255, 87, 87, 0.5)' },
-  { offset: 0.3, color: 'rgba(255, 169, 169, 0.3)' },
-  { offset: 1, color: 'rgba(255, 169, 169, 0)' },
+  {offset: 0, color: 'rgba(255, 87, 87, 0.5)'},
+  {offset: 0.3, color: 'rgba(255, 169, 169, 0.3)'},
+  {offset: 1, color: 'rgba(255, 169, 169, 0)'},
 ]);
 onMounted(() => {
   setOption();

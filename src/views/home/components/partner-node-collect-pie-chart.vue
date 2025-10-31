@@ -3,7 +3,8 @@
 </template>
 <script setup>
 import * as echarts from 'echarts';
-import { onMounted } from 'vue';
+import {onMounted} from 'vue';
+
 const width = ref('100%');
 const height = ref('300px');
 const chart = ref('chart');

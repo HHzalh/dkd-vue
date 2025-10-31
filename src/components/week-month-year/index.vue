@@ -1,30 +1,29 @@
 <template>
   <div class="week-month-year">
     <div
-      v-for="(item, index) in groupList"
-      :key="index"
-      :class="'item ' + (checkedIndex === index ? 'is-checked' : '')"
-      @click="handleChange(index)"
+        v-for="(item, index) in groupList"
+        :key="index"
+        :class="'item ' + (checkedIndex === index ? 'is-checked' : '')"
+        @click="handleChange(index)"
     >
       {{ item.label }}
     </div>
   </div>
 </template>
 <script setup>
-import { onMounted } from 'vue';
 // 定义变量
 const groupList = ref([
-  { label: '周', value: 'week' },
-  { label: '月', value: 'month' },
-  { label: '年', value: 'year' },
+  {label: '周', value: 'week'},
+  {label: '月', value: 'month'},
+  {label: '年', value: 'year'},
 ]);
 //触发日期
-const handleChange = (index)=>{
-    if(checkedIndex.value===index){
-        return
-    }
-    checkedIndex.value = index
-    emit('handleChange',groupList.value[index].value)
+const handleChange = (index) => {
+  if (checkedIndex.value === index) {
+    return
+  }
+  checkedIndex.value = index
+  emit('handleChange', groupList.value[index].value)
 }
 </script>
 <style lang="scss" scoped>
