@@ -1,19 +1,22 @@
 <template>
   <div class="app-container">
-    <el-form v-show="showSearch" ref="queryRef" :inline="true" :model="queryParams" label-width="68px">
-      <el-form-item label="合作商名称" prop="partnerName">
+    <!-- 搜索区域 -->
+    <el-form v-show="showSearch" ref="queryRef" :inline="true" :model="queryParams" label-width="90px">
+      <el-form-item label="合作商名称" prop="name">
         <el-input
-            v-model="queryParams.partnerName"
-            clearable
-            placeholder="请输入合作商名称"
-            @keyup.enter="handleQuery"
-        />
+            v-model="queryParams.partnerName" clearable
+            placeholder="请输入合作商名称" @keyup.enter="handleQuery"/>
       </el-form-item>
+
       <el-form-item>
         <el-button icon="Search" type="primary" @click="handleQuery">搜索</el-button>
+
         <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+
       </el-form-item>
+
     </el-form>
+
 
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
@@ -61,24 +64,36 @@
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
     </el-row>
 
+    <!-- 合作商列表 -->
     <el-table v-loading="loading" :data="partnerList" @selection-change="handleSelectionChange">
       <el-table-column align="center" type="selection" width="55"/>
-      <el-table-column align="center" label="主键id" prop="id"/>
+      <el-table-column align="center" label="序号" prop="id" type="index" width="50"/>
       <el-table-column align="center" label="合作商名称" prop="partnerName"/>
+      <el-table-column align="center" label="点位数" prop="nodeCount"/>
+      <el-table-column align="center" label="账号" prop="account"/>
+      <el-table-column align="center" label="分成比例" prop="profitRatio">
+        <template #default="scope">{{ scope.row.profitRatio }}%</template>
+
+      </el-table-column>
+
       <el-table-column align="center" label="联系人" prop="contactPerson"/>
       <el-table-column align="center" label="联系电话" prop="contactPhone"/>
-      <el-table-column align="center" label="分成比例" prop="profitRatio"/>
-      <el-table-column align="center" label="账号" prop="account"/>
       <el-table-column align="center" class-name="small-padding fixed-width" label="操作">
         <template #default="scope">
-          <el-button v-hasPermi="['manage:partner:edit']" icon="Edit" link type="primary"
-                     @click="handleUpdate(scope.row)">修改
+          <el-button v-hasPermi="['manage:partner:query']" link type="primary" @click="getPartnerInfo(scope.row)">
+            查看详情
           </el-button>
-          <el-button v-hasPermi="['manage:partner:remove']" icon="Delete" link type="primary"
-                     @click="handleDelete(scope.row)">删除
+
+          <el-button v-hasPermi="['manage:partner:edit']" link type="primary" @click="handleUpdate(scope.row)">修改
           </el-button>
+
+          <el-button v-hasPermi="['manage:partner:remove']" link type="primary" @click="handleDelete(scope.row)">删除
+          </el-button>
+
         </template>
+
       </el-table-column>
+
     </el-table>
 
     <pagination
@@ -91,34 +106,67 @@
 
     <!-- 添加或修改合作商管理对话框 -->
     <el-dialog v-model="open" :title="title" append-to-body width="500px">
-      <el-form ref="partnerRef" :model="form" :rules="rules" label-width="80px">
+      <el-form ref="partnerRef" :model="form" :rules="rules" label-width="100px">
         <el-form-item label="合作商名称" prop="partnerName">
           <el-input v-model="form.partnerName" placeholder="请输入合作商名称"/>
         </el-form-item>
+
         <el-form-item label="联系人" prop="contactPerson">
           <el-input v-model="form.contactPerson" placeholder="请输入联系人"/>
         </el-form-item>
+
         <el-form-item label="联系电话" prop="contactPhone">
           <el-input v-model="form.contactPhone" placeholder="请输入联系电话"/>
         </el-form-item>
+
+        <el-form-item v-if="form.id!=null" label="创建时间" prop="contactPhone">
+          {{ form.createTime }}
+        </el-form-item>
+
         <el-form-item label="分成比例" prop="profitRatio">
           <el-input v-model="form.profitRatio" placeholder="请输入分成比例"/>
         </el-form-item>
-        <el-form-item label="账号" prop="account">
+
+        <el-form-item v-if="form.id==null" label="账号" prop="account">
           <el-input v-model="form.account" placeholder="请输入账号"/>
         </el-form-item>
-        <el-form-item label="密码" prop="password">
-          <el-input v-model="form.password" placeholder="请输入密码"/>
+
+        <el-form-item v-if="form.id==null" label="密码" prop="password">
+          <el-input v-model="form.password" placeholder="请输入密码" type="password"/>
         </el-form-item>
+
       </el-form>
+
       <template #footer>
         <div class="dialog-footer">
           <el-button type="primary" @click="submitForm">确 定</el-button>
+
           <el-button @click="cancel">取 消</el-button>
+
         </div>
+
       </template>
+
     </el-dialog>
+
+    <!-- 查看合作商详情对话框 -->
+    <el-dialog v-model="partnerInfoOpen" append-to-body title="合作商详情" width="500px">
+      <!-- 使用el-descriptions组件以卡片形式展示信息，更加整洁 -->
+      <el-descriptions :column="2" border>
+        <el-descriptions-item label="合作商名称">{{ form.partnerName }}</el-descriptions-item>
+
+        <el-descriptions-item label="联系人">{{ form.contactPerson }}</el-descriptions-item>
+
+        <el-descriptions-item label="联系电话">{{ form.contactPhone }}</el-descriptions-item>
+
+        <el-descriptions-item label="分成比例">{{ form.profitRatio }}%</el-descriptions-item>
+
+      </el-descriptions>
+
+    </el-dialog>
+
   </div>
+
 </template>
 
 <script name="Partner" setup>
@@ -227,6 +275,19 @@ function handleAdd() {
   open.value = true;
   title.value = "添加合作商管理";
 }
+
+/* 查看合作商详情 */
+const partnerInfoOpen = ref(false);
+
+function getPartnerInfo(row) {
+  reset();
+  const _id = row.id;
+  getPartner(_id).then(response => {
+    form.value = response.data;
+    partnerInfoOpen.value = true;
+  });
+}
+
 
 /** 修改按钮操作 */
 function handleUpdate(row) {
