@@ -78,8 +78,10 @@
 
       <el-table-column align="center" label="联系人" prop="contactPerson"/>
       <el-table-column align="center" label="联系电话" prop="contactPhone"/>
-      <el-table-column align="center" class-name="small-padding fixed-width" label="操作">
+      <el-table-column align="center" class-name="small-padding fixed-width" label="操作" width="300px">
         <template #default="scope">
+          <el-button v-hasPermi="['manage:partner:edit']" link type="primary" @click="resetPwd(scope.row)">重置密码
+          </el-button>
           <el-button v-hasPermi="['manage:partner:query']" link type="primary" @click="getPartnerInfo(scope.row)">
             查看详情
           </el-button>
@@ -170,7 +172,7 @@
 </template>
 
 <script name="Partner" setup>
-import {addPartner, delPartner, getPartner, listPartner, updatePartner} from "@/api/manage/partner";
+import {addPartner, delPartner, getPartner, listPartner, resetPartnerPwd, updatePartner} from "@/api/manage/partner";
 
 const {proxy} = getCurrentInstance();
 
@@ -338,6 +340,16 @@ function handleExport() {
   proxy.download('manage/partner/export', {
     ...queryParams.value
   }, `partner_${new Date().getTime()}.xlsx`)
+}
+
+/* 重置合作商密码 */
+function resetPwd(row) {
+  proxy.$modal.confirm('你确定要重置该合作商密码吗？').then(function () {
+    return resetPartnerPwd(row.id);
+  }).then(() => {
+    proxy.$modal.msgSuccess("重置成功");
+  }).catch(() => {
+  });
 }
 
 getList();
