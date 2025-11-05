@@ -70,6 +70,9 @@
       <el-table-column align="center" label="备注说明" prop="remark"/>
       <el-table-column align="center" class-name="small-padding fixed-width" label="操作">
         <template #default="scope">
+          <el-button v-hasPermi="['manage:node:list']" link type="primary" @click="getRegionInfo(scope.row)">查看详情
+          </el-button>
+
           <el-button v-hasPermi="['manage:region:edit']" link type="primary" @click="handleUpdate(scope.row)">修改
           </el-button>
 
@@ -107,11 +110,30 @@
         </div>
       </template>
     </el-dialog>
+
+    <!-- 查看详情对话框 -->
+    <el-dialog v-model="regionInfoOpen" append-to-body title="区域详情" width="500px">
+      <el-form-item label="区域名称" prop="regionName">
+        <el-input v-model="form.regionName" disabled/>
+      </el-form-item>
+
+      <label>包含点位：</label>
+
+      <el-table :data="nodeList">
+        <el-table-column align="center" label="序号" type="index" width="50"/>
+        <el-table-column align="center" label="点位名称" prop="nodeName"/>
+        <el-table-column align="center" label="设备数量" prop="vmCount"/>
+      </el-table>
+
+    </el-dialog>
   </div>
+
 </template>
 
 <script name="Region" setup>
 import {addRegion, delRegion, getRegion, listRegion, updateRegion} from "@/api/manage/region";
+import {listNode} from "@/api/manage/node";
+import {loadAllParams} from "@/api/page";
 
 const {proxy} = getCurrentInstance();
 
@@ -252,4 +274,23 @@ function handleExport() {
 }
 
 getList();
+
+/* 查看详情按钮操作 */
+const nodeList = ref([]);
+const regionInfoOpen = ref(false);
+
+function getRegionInfo(row) {
+  // 查询区域信息
+  reset();
+  const _id = row.id
+  getRegion(_id).then(response => {
+    form.value = response.data;
+  });
+  // 查询点位列表
+  loadAllParams.regionId = row.id;
+  listNode(loadAllParams).then(response => {
+    nodeList.value = response.rows;
+  });
+  regionInfoOpen.value = true;
+}
 </script>
