@@ -11,6 +11,7 @@
 
         <el-button icon="Refresh" @click="resetQuery">重置</el-button>
 
+
       </el-form-item>
 
     </el-form>
@@ -98,6 +99,8 @@
 
       <el-table-column align="center" class-name="small-padding fixed-width" label="操作">
         <template #default="scope">
+          <el-button v-hasPermi="['manage:vm:edit']" link type="primary" @click="handleGoods(scope.row)">货道
+          </el-button>
           <el-button v-hasPermi="['manage:vm:edit']" link type="primary" @click="handleUpdatePolicy(scope.row)">策略
           </el-button>
           <el-button v-hasPermi="['manage:vm:edit']" link type="primary" @click="handleUpdate(scope.row)">修改
@@ -193,6 +196,8 @@
       </template>
 
     </el-dialog>
+    <!-- 货道组件 -->
+    <ChannelDialog :goodData="goodData" :goodVisible="goodVisible" @handleCloseGood="handleCloseGood"></ChannelDialog>
 
     <!-- 策略管理对话框 -->
     <el-dialog v-model="policyOpen" append-to-body title="策略管理" width="500px">
@@ -231,6 +236,7 @@ import {loadAllParams} from '@/api/page';
 import {listNode} from '@/api/manage/node';
 import {listRegion} from "@/api/manage/region";
 import {listPolicy} from '@/api/manage/policy';
+import ChannelDialog from './components/ChannelDialog.vue';
 
 
 const {proxy} = getCurrentInstance();
@@ -450,9 +456,25 @@ function handleUpdatePolicy(row) {
   });
 }
 
+// ********************货道********************
+// 货道组件
+const goodVisible = ref(false); //货道弹层显示隐藏
+const goodData = ref({}); //货道信息用来拿取 vmTypeId和innerCode
+// 打开货道弹层
+const handleGoods = (row) => {
+  goodVisible.value = true;
+  goodData.value = row;
+};
+// 关闭货道弹层
+const handleCloseGood = () => {
+  goodVisible.value = false;
+};
+// ********************货道end********************
+
 getRegionList();
 getPartnerList();
 getNodeList();
 getVmTypeList();
 getList();
 </script>
+<style lang="scss" scoped src="./index.scss"></style>
