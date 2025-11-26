@@ -45,9 +45,7 @@
 
       <el-table-column align="center" label="设备状态" prop="vmStatus">
         <template #default="scope">
-          {{
-            scope.row.runningStatus != null ? JSON.parse(scope.row.runningStatus).status == true ? '正常' : '异常' : '异常'
-          }}
+          {{ scope.row.runningStatus != null ? JSON.parse(scope.row.runningStatus).status == true ? '正常' : '异常' : '异常' }}
         </template>
 
       </el-table-column>
@@ -196,7 +194,7 @@ function handleAdd() {
   title.value = "添加设备管理";
 }
 
-/** 查看详情操作 */
+/** 修改按钮操作 */
 function getVmInfo(row) {
   reset();
   const _id = row.id || ids.value
